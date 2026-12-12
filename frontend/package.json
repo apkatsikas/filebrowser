@@ -7,7 +7,7 @@
     "dev": "vite dev",
     "build": "pnpm run typecheck && vite build",
     "clean": "find ./dist -maxdepth 1 -mindepth 1 ! -name '.gitkeep' -exec rm -r {} +",
-    "typecheck": "vue-tsc -p ./tsconfig.app.json --noEmit",
+    "typecheck": "tsc -p ./tsconfig.app.json --noEmit",
     "lint": "oxlint src/",
     "lint:fix": "oxlint --fix src/",
     "format": "prettier --write .",
