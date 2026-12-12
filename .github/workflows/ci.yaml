@@ -19,7 +19,7 @@ jobs:
           package_json_file: "frontend/package.json"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24.x"
+          node-version-file: .nvmrc
           cache: "pnpm"
           cache-dependency-path: "frontend/pnpm-lock.yaml"
       - working-directory: frontend
@@ -37,7 +37,7 @@ jobs:
           package_json_file: "frontend/package.json"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24.x"
+          node-version-file: .nvmrc
           cache: "pnpm"
           cache-dependency-path: "frontend/pnpm-lock.yaml"
       - working-directory: frontend
@@ -82,7 +82,7 @@ jobs:
           package_json_file: "frontend/package.json"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24.x"
+          node-version-file: .nvmrc
           cache: "pnpm"
           cache-dependency-path: "frontend/pnpm-lock.yaml"
       - name: Install Task
@@ -103,7 +103,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24.x"
+          node-version-file: .nvmrc
       - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
         with:
           package_json_file: "e2e/package.json"
@@ -162,7 +162,7 @@ jobs:
           package_json_file: "frontend/package.json"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24.x"
+          node-version-file: .nvmrc
           cache: "pnpm"
           cache-dependency-path: "frontend/pnpm-lock.yaml"
       - name: Install Task

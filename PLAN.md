@@ -64,3 +64,9 @@ Add a GHA workflow that runs Playwright against a live filebrowser instance to v
 - [ ] Playwright test: log in as delete-only user, verify file is visible, delete it via UI, verify it's gone
 - [ ] Verify non-permitted actions (upload, rename, etc.) are blocked in the UI
 - [ ] Run on push/PR alongside existing CI jobs
+
+### 6. Use .nvmrc for Node version
+
+- [ ] Add `.nvmrc` with Node version at repo root
+- [ ] Replace hardcoded `node-version: "24.x"` with `node-version-file: .nvmrc` in all workflow jobs
+- [ ] Renovate tracks `.nvmrc` via its `nvm` manager
