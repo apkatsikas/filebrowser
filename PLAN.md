@@ -53,3 +53,14 @@ Get CI working, pin GHA actions to SHAs, set up Renovate and Release Please.
 - [ ] Configure for Go + npm (frontend has its own version)
 - [ ] Release Please creates the release → existing `release` job in `ci.yaml` triggers on tag and runs GoReleaser
 - [ ] After first release: update `versions.json` in rasp-web to point at `apkatsikas/filebrowser`
+
+### 5. E2E tests (Playwright)
+
+Add a GHA workflow that runs Playwright against a live filebrowser instance to validate the delete-only user flow.
+
+- [ ] Start filebrowser in CI with a temp directory and DB
+- [ ] Provision a delete-only user (same perms as the `deleter` user in Ansible)
+- [ ] Create a test file in the served directory
+- [ ] Playwright test: log in as delete-only user, verify file is visible, delete it via UI, verify it's gone
+- [ ] Verify non-permitted actions (upload, rename, etc.) are blocked in the UI
+- [ ] Run on push/PR alongside existing CI jobs
