@@ -1,6 +1,6 @@
 # Building File Browser
 
-This project is archived on 2026-09-01. Pull requests are not accepted and no further changes are merged. This document is kept as build documentation for anyone wishing to build the project from source.
+This is a maintained fork of [filebrowser/filebrowser](https://github.com/filebrowser/filebrowser) (archived upstream).
 
 ## Project Structure
 
@@ -91,7 +91,7 @@ task release
 
 ## Translations
 
-The Transifex integration stopped on 2026-09-01 and translations submitted there no longer reach this repository. Locale files live in [`frontend/src/i18n`](frontend/src/i18n) and can be edited directly.
+Locale files live in [`frontend/src/i18n`](frontend/src/i18n) and can be edited directly.
 
 ## Authentication Provider
 
