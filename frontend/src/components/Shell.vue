@@ -52,15 +52,15 @@ import { useLayoutStore } from "@/stores/layout";
 import { commands } from "@/api";
 import { theme } from "@/utils/constants";
 
-function throttle<T extends (...args: any[]) => void>(fn: T, wait: number): T {
+function throttle(fn, wait) {
   let last = 0;
-  return function (this: any, ...args: any[]) {
+  return function (...args) {
     const now = Date.now();
     if (now - last >= wait) {
       last = now;
       fn.apply(this, args);
     }
-  } as T;
+  };
 }
 
 export default {
