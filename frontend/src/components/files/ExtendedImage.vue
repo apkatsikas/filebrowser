@@ -14,7 +14,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { throttle } from "lodash-es";
+import { useThrottleFn } from "@vueuse/core";
 import UTIF from "utif";
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 
@@ -155,7 +155,7 @@ const onMouseUp = () => {
   inDrag.value = false;
 };
 
-const onResize = throttle(function () {
+const onResize = useThrottleFn(function () {
   if (imageLoaded.value) {
     setCenter();
     doMove(position.value.relative.x, position.value.relative.y);

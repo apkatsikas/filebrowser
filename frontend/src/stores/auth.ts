@@ -1,6 +1,5 @@
 import { defineStore } from "pinia";
 import { detectLocale, setLocale } from "@/i18n";
-import { cloneDeep } from "lodash-es";
 
 export const useAuthStore = defineStore("auth", {
   // convert to a function
@@ -33,7 +32,7 @@ export const useAuthStore = defineStore("auth", {
         setLocale(user.locale);
       }
 
-      this.user = { ...this.user, ...cloneDeep(user) } as IUser;
+      this.user = { ...this.user, ...structuredClone(user) } as IUser;
     },
     // easily reset state using `$reset`
     clearUser() {

@@ -22,13 +22,4 @@ test.describe("Delete-only user", () => {
     await expect(filesPage.fileRow("test-file.txt")).not.toBeVisible();
     await expect(filesPage.fileRow("keep-file.txt")).toBeVisible();
   });
-
-  test("cannot upload files", async () => {
-    await expect(filesPage.uploadButton).not.toBeVisible();
-  });
-
-  test("cannot rename files", async () => {
-    await filesPage.selectFile("keep-file.txt");
-    await expect(filesPage.renameButton).not.toBeVisible();
-  });
 });

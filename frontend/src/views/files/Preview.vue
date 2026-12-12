@@ -188,7 +188,7 @@ import { files as api } from "@/api";
 import { createURL } from "@/api/utils";
 import { resizePreview } from "@/utils/constants";
 import url from "@/utils/url";
-import { throttle } from "lodash-es";
+import { useThrottleFn } from "@vueuse/core";
 import HeaderBar from "@/components/header/HeaderBar.vue";
 import Action from "@/components/header/Action.vue";
 import ExtendedImage from "@/components/files/ExtendedImage.vue";
@@ -383,8 +383,8 @@ const key = (event: KeyboardEvent) => {
   if (layoutStore.currentPrompt !== null) {
     return;
   }
-  // When previewing a video, let arrow keys fall through to video.js for
-  // seeking instead of switching to the prev/next file. Enter still advances.
+  // When previewing a video, let arrow keys fall through to the native player
+  // for seeking instead of switching to the prev/next file. Enter still advances.
   const isVideo = fileStore.req?.type === "video";
   if (event.which === 13) {
     // enter
@@ -476,7 +476,7 @@ const prefetchUrl = (item: ResourceItem) => {
 
 const toggleSize = () => (fullSize.value = !fullSize.value);
 
-const toggleNavigation = throttle(function () {
+const toggleNavigation = useThrottleFn(function () {
   showNav.value = true;
 
   if (navTimeout.value) {

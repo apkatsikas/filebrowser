@@ -1,0 +1,8 @@
+allowBuilds:
+  core-js: true
+  es5-ext: true
+  esbuild: true
+  vue-reader: true
+permissions:
+  qrcode.vue:
+    skills: false
