@@ -383,8 +383,8 @@ const key = (event: KeyboardEvent) => {
   if (layoutStore.currentPrompt !== null) {
     return;
   }
-  // When previewing a video, let arrow keys fall through to video.js for
-  // seeking instead of switching to the prev/next file. Enter still advances.
+  // When previewing a video, let arrow keys fall through to the native player
+  // for seeking instead of switching to the prev/next file. Enter still advances.
   const isVideo = fileStore.req?.type === "video";
   if (event.which === 13) {
     // enter
