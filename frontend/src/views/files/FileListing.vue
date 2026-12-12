@@ -350,7 +350,7 @@ import { enableExec } from "@/utils/constants";
 import * as upload from "@/utils/upload";
 import buttons from "@/utils/buttons";
 import css from "@/utils/css";
-import { throttle } from "lodash-es";
+import { useThrottleFn } from "@vueuse/core";
 import { Base64 } from "js-base64";
 
 import HeaderBar from "@/components/header/HeaderBar.vue";
@@ -745,7 +745,7 @@ const columnsResize = () => {
   items_.style.width = `calc(${100 / columns}% - 1em)`;
 };
 
-const scrollEvent = throttle(() => {
+const scrollEvent = useThrottleFn(() => {
   const totalItems =
     (fileStore.req?.numDirs ?? 0) + (fileStore.req?.numFiles ?? 0);
 
@@ -970,7 +970,7 @@ const toggleMultipleSelection = () => {
   layoutStore.closeHovers();
 };
 
-const windowsResize = throttle(() => {
+const windowsResize = useThrottleFn(() => {
   columnsResize();
   width.value = window.innerWidth;
 
