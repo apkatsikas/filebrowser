@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.1](https://github.com/apkatsikas/filebrowser/compare/v1.0.0...v1.0.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* update docs and test release ([#18](https://github.com/apkatsikas/filebrowser/issues/18)) ([556547f](https://github.com/apkatsikas/filebrowser/commit/556547f070b2c8c3cfdc500cf51a464d8ad1c2b4))
+
 ## 1.0.0 (2026-12-12)
 
 
