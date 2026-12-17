@@ -30,8 +30,9 @@
       }
     },
     {
-      "description": "Regex-managed versions are release tags, never digests",
-      "matchManagers": ["custom.regex"],
+      "description": "Tool versions passed to actions (e.g. goreleaser-action's version input) are release tags, never digests",
+      "matchManagers": ["github-actions", "custom.regex"],
+      "matchDepNames": ["goreleaser/goreleaser"],
       "pinDigests": false
     }
   ]
