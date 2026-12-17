@@ -28,6 +28,11 @@
       "digest": {
         "enabled": false
       }
+    },
+    {
+      "description": "Regex-managed versions are release tags, never digests",
+      "matchManagers": ["custom.regex"],
+      "pinDigests": false
     }
   ]
 }
