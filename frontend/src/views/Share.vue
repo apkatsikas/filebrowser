@@ -247,7 +247,7 @@
           <div id="listing" class="list file-icons">
             <item
               v-for="item in req.items.slice(0, showLimit)"
-              :key="base64(item.name)"
+              :key="item.name"
               v-bind:index="item.index"
               v-bind:name="item.name"
               v-bind:isDir="item.isDir"
@@ -304,7 +304,6 @@
 import { pub as api } from "@/api";
 import { filesize } from "@/utils";
 import dayjs from "dayjs";
-import { Base64 } from "js-base64";
 import { createURL } from "@/api/utils";
 import HeaderBar from "@/components/header/HeaderBar.vue";
 import Action from "@/components/header/Action.vue";
@@ -384,7 +383,6 @@ const modTime = computed(() =>
 );
 
 // Functions
-const base64 = (name: any) => Base64.encodeURI(name);
 const play = () => {
   if (tag.value) {
     audio.value?.pause();
