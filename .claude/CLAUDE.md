@@ -6,6 +6,7 @@ Guidance for Claude when working in this repository (File Browser, `filebrowser/
 
 - Go backend (`github.com/filebrowser/filebrowser/v2`, ecosystem `go`) + Vue frontend under `frontend/`.
 - The project is in **maintenance-only mode** (see `SECURITY.md`). Prefer small, surgical, well-tested changes.
+- Default branch is `main`: branch from and open PRs against it. `master` is stale; don't use it.
 - Version scheme: `v2.63.x`. Conventional-commit messages (`fix(scope): …`, `feat: …`, `chore: …`).
 - Verify with `go build ./...`, `go vet ./...`, `go test ./...`. Reuse existing test harnesses (e.g. `signToken`, `scopedUserStorage`, `handle`, `customFSUser`, `mockUserStore`).
 
@@ -59,7 +60,7 @@ Record, per advisory: verdict, the `file:line` evidence, exploitability precondi
 
 ## 3. Fix (one commit per advisory)
 
-- Branch off `master` first; never commit fixes directly to `master`.
+- Branch off `main` first; never commit fixes directly to `main`.
 - **One commit per fix**, each referencing the GHSA in the body (`Refs GHSA-xxxx-xxxx-xxxx`).
 - When several advisories share a root cause because parallel code paths diverged, **centralize** the logic
   (e.g. `settings.CreateUserHome` used by signup, proxy, and hook provisioning) so they cannot drift again.
