@@ -21,18 +21,27 @@ else
   task build
 fi
 
+# One folder and user per Playwright project (see playwright.config.ts), so
+# projects running in parallel can't delete each other's test files.
+PROJECTS=(desktop mobile)
+
 echo "==> Creating test files"
-mkdir -p "$SERVE_DIR"
-echo "delete me" > "$SERVE_DIR/test-file.txt"
-echo "keep me" > "$SERVE_DIR/keep-file.txt"
+for project in "${PROJECTS[@]}"; do
+  mkdir -p "$SERVE_DIR/$project"
+  echo "delete me" > "$SERVE_DIR/$project/test-file.txt"
+  echo "keep me" > "$SERVE_DIR/$project/keep-file.txt"
+done
 
 echo "==> Provisioning users"
 "$BINARY" config init --database "$DB_PATH" --port "$PORT" --root "$SERVE_DIR"
 
-"$BINARY" users add deleter deleter123456 --database "$DB_PATH" \
-  --perm.delete=true --perm.download=false --perm.create=false \
-  --perm.rename=false --perm.modify=false --perm.share=false \
-  --perm.execute=false
+for project in "${PROJECTS[@]}"; do
+  "$BINARY" users add "deleter-$project" deleter123456 --database "$DB_PATH" \
+    --scope "$project" \
+    --perm.delete=true --perm.download=false --perm.create=false \
+    --perm.rename=false --perm.modify=false --perm.share=false \
+    --perm.execute=false
+done
 
 echo "==> Starting filebrowser on port $PORT"
 "$BINARY" --database "$DB_PATH" --port "$PORT" --root "$SERVE_DIR" &
