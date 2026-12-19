@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.2](https://github.com/apkatsikas/filebrowser/compare/v1.0.1...v1.0.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update dependency vue-i18n to v11.4.28 ([#22](https://github.com/apkatsikas/filebrowser/issues/22)) ([6e63104](https://github.com/apkatsikas/filebrowser/commit/6e631040c0cbe83a1e35ce3994a5953b82ffa625))
+* **deps:** update dependency vue-i18n to v11.4.29 ([#28](https://github.com/apkatsikas/filebrowser/issues/28)) ([4846476](https://github.com/apkatsikas/filebrowser/commit/484647627734cab73f25a8ec116912d5faec5269))
+* **deps:** update dependency vue-router to v5.7.1 ([#29](https://github.com/apkatsikas/filebrowser/issues/29)) ([6bae5ec](https://github.com/apkatsikas/filebrowser/commit/6bae5ecb799fdea5763e13487011aace7e1f220a))
+* **renovate:** don't pin digests for regex-managed versions ([#26](https://github.com/apkatsikas/filebrowser/issues/26)) ([9eec89d](https://github.com/apkatsikas/filebrowser/commit/9eec89d41a34b64dbc8114d167911e72d9cdf9ec))
+* **renovate:** stop pinning goreleaser version to a digest ([#27](https://github.com/apkatsikas/filebrowser/issues/27)) ([8c12ea9](https://github.com/apkatsikas/filebrowser/commit/8c12ea9959dc02a49b33e91aad8cd75c968d5f61))
+
 ## [1.0.1](https://github.com/apkatsikas/filebrowser/compare/v1.0.0...v1.0.1) (2026-12-12)
 
 
