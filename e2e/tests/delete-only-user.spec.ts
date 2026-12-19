@@ -6,10 +6,11 @@ test.describe("Delete-only user", () => {
   let loginPage: LoginPage;
   let filesPage: FilesPage;
 
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async ({ page }, testInfo) => {
     loginPage = new LoginPage(page);
     filesPage = new FilesPage(page);
-    await loginPage.login("deleter", "deleter123456");
+    // setup.sh provisions one user per project, scoped to its own folder.
+    await loginPage.login(`deleter-${testInfo.project.name}`, "deleter123456");
   });
 
   test("can see files", async () => {

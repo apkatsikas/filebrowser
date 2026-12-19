@@ -222,7 +222,7 @@
         >
           <item
             v-for="item in dirs"
-            :key="base64(item.name)"
+            :key="item.name"
             v-bind:index="item.index"
             v-bind:name="item.name"
             v-bind:isDir="item.isDir"
@@ -245,7 +245,7 @@
         >
           <item
             v-for="item in files"
-            :key="base64(item.name)"
+            :key="item.name"
             v-bind:index="item.index"
             v-bind:name="item.name"
             v-bind:isDir="item.isDir"
@@ -351,7 +351,6 @@ import * as upload from "@/utils/upload";
 import buttons from "@/utils/buttons";
 import css from "@/utils/css";
 import { useThrottleFn } from "@vueuse/core";
-import { Base64 } from "js-base64";
 
 import HeaderBar from "@/components/header/HeaderBar.vue";
 import Action from "@/components/header/Action.vue";
@@ -548,8 +547,6 @@ onBeforeUnmount(() => {
   document.removeEventListener("dragleave", dragLeave);
   document.removeEventListener("drop", drop);
 });
-
-const base64 = (name: string) => Base64.encodeURI(name);
 
 const keyEvent = (event: KeyboardEvent) => {
   // No prompts are shown
