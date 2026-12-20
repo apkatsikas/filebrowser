@@ -78,7 +78,7 @@ import { useLayoutStore } from "@/stores/layout";
 import url from "@/utils/url";
 import { search } from "@/api";
 import { computed, inject, onMounted, ref, watch, onUnmounted } from "vue";
-import { useI18n } from "vue-i18n";
+import { useI18n } from "@/i18n";
 import { useRoute } from "vue-router";
 import { storeToRefs } from "pinia";
 import { StatusError } from "@/api/utils";

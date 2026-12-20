@@ -64,8 +64,8 @@ vi.mock("vue-router", () => ({
   useRoute: () => ({ path: "/files/target/" }),
   onBeforeRouteUpdate: vi.fn(),
 }));
-vi.mock("vue-i18n", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("vue-i18n")>()),
+vi.mock("@/i18n", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/i18n")>()),
   useI18n: () => ({ t: (key: string) => key }),
 }));
 vi.mock("pinia", async (importOriginal) => ({

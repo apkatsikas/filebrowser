@@ -48,7 +48,7 @@ import { useLayoutStore } from "@/stores/layout";
 import { files as api } from "@/api";
 import url from "@/utils/url";
 import { useRoute, useRouter } from "vue-router";
-import { useI18n } from "vue-i18n";
+import { useI18n } from "@/i18n";
 import CreateFilePath from "@/components/prompts/CreateFilePath.vue";
 
 const $showError = inject<IToastError>("$showError")!;

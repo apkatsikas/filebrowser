@@ -94,7 +94,7 @@
 <script setup lang="ts">
 import { computed, ref, watch, watchEffect } from "vue";
 import { parse } from "csv-parse/browser/esm";
-import { useI18n } from "vue-i18n";
+import { useI18n } from "@/i18n";
 import { availableEncodings, decode } from "@/utils/encodings";
 import DropdownModal from "../DropdownModal.vue";
 

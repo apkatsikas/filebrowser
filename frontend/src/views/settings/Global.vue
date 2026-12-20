@@ -61,19 +61,18 @@
 
           <h3>{{ t("settings.branding") }}</h3>
 
-          <i18n-t
-            keypath="settings.brandingHelp"
-            tag="p"
-            class="small"
-            scope="global"
-          >
+          <p class="small">
+            You can customize how your File Browser instance looks and feels by
+            changing its name, replacing the logo, adding custom styles and even
+            disable external links to GitHub. For more information about custom
+            branding, please check out the
             <a
               class="link"
               target="_blank"
               href="https://github.com/filebrowser/filebrowser/blob/master/docs/customization.md#custom-branding"
               >{{ t("settings.documentation") }}</a
-            >
-          </i18n-t>
+            >.
+          </p>
 
           <p>
             <input
@@ -198,21 +197,20 @@
         </div>
 
         <div class="card-content">
-          <i18n-t
-            keypath="settings.commandRunnerHelp"
-            tag="p"
-            class="small"
-            scope="global"
-          >
-            <code>FILE</code>
-            <code>SCOPE</code>
+          <p class="small">
+            Here you can set commands that are executed in the named events. You
+            must write one per line. The environment variables
+            <code>FILE</code> and <code>SCOPE</code> will be available, being
+            <code>FILE</code> relative to <code>SCOPE</code>. For more
+            information about this feature and the available environment
+            variables, please read the
             <a
               class="link"
               target="_blank"
               href="https://github.com/filebrowser/filebrowser/blob/master/docs/command-execution.md#hook-runner"
               >{{ t("settings.documentation") }}</a
-            >
-          </i18n-t>
+            >.
+          </p>
 
           <div
             v-for="(command, key) in settings.commands"
@@ -256,7 +254,7 @@ import { enableExec } from "@/utils/constants";
 import { getTheme, setTheme } from "@/utils/theme";
 import Errors from "@/views/Errors.vue";
 import { computed, inject, onBeforeUnmount, onMounted, ref } from "vue";
-import { useI18n } from "vue-i18n";
+import { useI18n } from "@/i18n";
 
 const error = ref<StatusError | null>(null);
 const originalSettings = ref<ISettings | null>(null);

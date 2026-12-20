@@ -1,14 +1,10 @@
 import path from "node:path";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
-import VueI18nPlugin from "@intlify/unplugin-vue-i18n/vite";
 import { compression } from "vite-plugin-compression2";
 
 const plugins = [
   vue(),
-  VueI18nPlugin({
-    include: [path.resolve(__dirname, "./src/i18n/**/*.json")],
-  }),
   compression({ include: /\.js$/, deleteOriginalAssets: false }),
 ];
 
@@ -49,12 +45,8 @@ export default defineConfig(({ command }) => {
           output: {
             manualChunks: (id) => {
               // bundle dayjs files in a single chunk
-              // this avoids having small files for each locale
               if (id.includes("dayjs/")) {
                 return "dayjs";
-                // bundle i18n in a separate chunk
-              } else if (id.includes("i18n/")) {
-                return "i18n";
               }
             },
           },

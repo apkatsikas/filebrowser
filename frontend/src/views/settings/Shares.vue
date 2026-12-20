@@ -69,7 +69,7 @@ import { share as api, users } from "@/api";
 import dayjs from "dayjs";
 import Errors from "@/views/Errors.vue";
 import { inject, ref, onMounted } from "vue";
-import { useI18n } from "vue-i18n";
+import { useI18n } from "@/i18n";
 import { StatusError } from "@/api/utils";
 import { copy } from "@/utils/clipboard";
 

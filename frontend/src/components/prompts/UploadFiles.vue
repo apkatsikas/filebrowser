@@ -73,7 +73,7 @@ import { useUploadStore } from "@/stores/upload";
 import { storeToRefs } from "pinia";
 import { computed, ref, watch } from "vue";
 import buttons from "@/utils/buttons";
-import { useI18n } from "vue-i18n";
+import { useI18n } from "@/i18n";
 import { partial } from "filesize";
 
 const { t } = useI18n({});

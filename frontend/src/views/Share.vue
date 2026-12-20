@@ -315,7 +315,7 @@ import { useFileStore } from "@/stores/file";
 import { useLayoutStore } from "@/stores/layout";
 import { computed, inject, onMounted, onBeforeUnmount, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { useI18n } from "vue-i18n";
+import { useI18n } from "@/i18n";
 import { StatusError } from "@/api/utils";
 import { copy } from "@/utils/clipboard";
 

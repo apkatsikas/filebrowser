@@ -367,7 +367,7 @@ import {
   watch,
 } from "vue";
 import { useRoute, onBeforeRouteUpdate } from "vue-router";
-import { useI18n } from "vue-i18n";
+import { useI18n } from "@/i18n";
 import { storeToRefs } from "pinia";
 import { removePrefix } from "@/api/utils";
 

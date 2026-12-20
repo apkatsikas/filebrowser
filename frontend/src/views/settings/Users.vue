@@ -46,7 +46,7 @@ import { useLayoutStore } from "@/stores/layout";
 import { users as api } from "@/api";
 import Errors from "@/views/Errors.vue";
 import { onMounted, ref } from "vue";
-import { useI18n } from "vue-i18n";
+import { useI18n } from "@/i18n";
 import { StatusError } from "@/api/utils";
 
 const error = ref<StatusError | null>(null);
