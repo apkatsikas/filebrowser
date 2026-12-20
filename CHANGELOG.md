@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.3](https://github.com/apkatsikas/filebrowser/compare/v1.0.2...v1.0.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/maruel/natural to v1.3.2 ([#34](https://github.com/apkatsikas/filebrowser/issues/34)) ([3daedfc](https://github.com/apkatsikas/filebrowser/commit/3daedfc820ac4646965fd0709efa5e119f86e4f9))
+
 ## [1.0.2](https://github.com/apkatsikas/filebrowser/compare/v1.0.1...v1.0.2) (2026-12-19)
 
 
