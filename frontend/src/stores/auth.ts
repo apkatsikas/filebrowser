@@ -1,5 +1,4 @@
 import { defineStore } from "pinia";
-import { detectLocale, setLocale } from "@/i18n";
 
 export const useAuthStore = defineStore("auth", {
   // convert to a function
@@ -24,14 +23,9 @@ export const useAuthStore = defineStore("auth", {
         return;
       }
 
-      setLocale(user.locale || detectLocale());
       this.user = user;
     },
     updateUser(user: Partial<IUser>) {
-      if (user.locale) {
-        setLocale(user.locale);
-      }
-
       this.user = { ...this.user, ...structuredClone(user) } as IUser;
     },
     // easily reset state using `$reset`

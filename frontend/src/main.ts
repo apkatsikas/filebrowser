@@ -9,7 +9,7 @@ import type {
 } from "vue-toastification/dist/types/types";
 import createPinia from "@/stores";
 import router from "@/router";
-import i18n, { isRtl } from "@/i18n";
+import i18n, { t } from "@/i18n";
 import App from "@/App.vue";
 import CustomToast from "@/components/CustomToast.vue";
 
@@ -79,7 +79,7 @@ app.provide("$showSuccess", (message: string) => {
         message: message,
       },
     },
-    { ...toastConfig, rtl: isRtl() }
+    toastConfig
   );
 });
 
@@ -92,13 +92,12 @@ app.provide("$showError", (error: Error | string, displayReport = true) => {
         message: (error as Error).message || error,
         isReport: !disableExternal && displayReport,
         // TODO: could you add this to the component itself?
-        reportText: i18n.global.t("buttons.reportIssue"),
+        reportText: t("buttons.reportIssue"),
       },
     },
     {
       ...toastConfig,
       timeout: 0,
-      rtl: isRtl(),
     }
   );
 });

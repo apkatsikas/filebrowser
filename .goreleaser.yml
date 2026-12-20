@@ -16,29 +16,12 @@ builds:
       - darwin
       - linux
       - windows
-      - freebsd
-      - openbsd
     goarch:
       - amd64
-      - "386"
-      - arm
       - arm64
-      - riscv64
-    goarm:
-      - "5"
-      - "6"
-      - "7"
     ignore:
-      - goos: darwin
-        goarch: "386"
-      # Experimental, may not work properly
-      - goos: openbsd
-        goarch: riscv64
-      # Broken as of Go 1.24, deprecated as of Go 1.26
       - goos: windows
-        goarch: arm
-      - goos: freebsd
-        goarch: arm
+        goarch: arm64
 
 archives:
   - name_template: "{{.Os}}-{{.Arch}}{{if .Arm}}v{{.Arm}}{{end}}-{{ .ProjectName }}"

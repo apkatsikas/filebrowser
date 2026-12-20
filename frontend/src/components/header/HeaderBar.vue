@@ -41,7 +41,7 @@ import { logoURL } from "@/utils/constants";
 
 import Action from "@/components/header/Action.vue";
 import { computed, useSlots } from "vue";
-import { useI18n } from "vue-i18n";
+import { useI18n } from "@/i18n";
 
 defineProps<{
   showLogo?: boolean;

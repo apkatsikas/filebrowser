@@ -199,7 +199,7 @@ import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import type { Rendition } from "epubjs";
 import { getTheme } from "@/utils/theme";
-import { useI18n } from "vue-i18n";
+import { useI18n } from "@/i18n";
 
 // CSV file size limit for preview (5MB)
 // Prevents browser memory issues with large files
