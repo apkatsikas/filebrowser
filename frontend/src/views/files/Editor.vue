@@ -23,13 +23,6 @@
         :label="t('buttons.save')"
         @action="save()"
       />
-
-      <action
-        icon="preview"
-        :label="t('buttons.preview')"
-        @action="preview()"
-        v-show="isMarkdownFile"
-      />
     </header-bar>
 
     <!-- preview container -->
@@ -66,13 +59,7 @@
         </div>
       </div>
 
-      <div
-        v-show="isPreview && isMarkdownFile"
-        id="preview-container"
-        class="md_preview"
-        v-html="previewContent"
-      ></div>
-      <form v-show="!isPreview || !isMarkdownFile" id="editor"></form>
+      <form id="editor"></form>
     </template>
   </div>
 </template>
@@ -84,7 +71,6 @@ import url from "@/utils/url";
 import ace, { Ace, version as ace_version } from "ace-builds";
 import "ace-builds/src-noconflict/ext-language_tools";
 import modelist from "ace-builds/src-noconflict/ext-modelist";
-import DOMPurify from "dompurify";
 
 import Breadcrumbs from "@/components/Breadcrumbs.vue";
 import Action from "@/components/header/Action.vue";
@@ -93,8 +79,6 @@ import { useAuthStore } from "@/stores/auth";
 import { useFileStore } from "@/stores/file";
 import { useLayoutStore } from "@/stores/layout";
 import { getEditorTheme } from "@/utils/theme";
-import { marked } from "marked";
-import markedKatex from "marked-katex-extension";
 import { inject, onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
 import { useI18n } from "@/i18n";
 import { onBeforeRouteUpdate, useRoute, useRouter } from "vue-router";
@@ -113,17 +97,6 @@ const router = useRouter();
 
 const editor = ref<Ace.Editor | null>(null);
 const fontSize = ref(parseInt(localStorage.getItem("editorFontSize") || "14"));
-
-const isPreview = ref(false);
-const previewContent = ref("");
-const isMarkdownFile =
-  fileStore.req?.name.endsWith(".md") ||
-  fileStore.req?.name.endsWith(".markdown");
-const katexOptions = {
-  output: "mathml" as const,
-  throwOnError: false,
-};
-marked.use(markedKatex(katexOptions));
 
 const isSelectionEmpty = ref(true);
 
@@ -159,18 +132,6 @@ onMounted(() => {
   window.addEventListener("beforeunload", handlePageChange);
 
   const fileContent = fileStore.req?.content || "";
-
-  watchEffect(async () => {
-    if (isMarkdownFile && isPreview.value) {
-      const new_value = editor.value?.getValue() || "";
-      try {
-        previewContent.value = DOMPurify.sanitize(await marked(new_value));
-      } catch (error) {
-        console.error("Failed to convert content to HTML:", error);
-        previewContent.value = "";
-      }
-    }
-  });
 
   ace.config.set(
     "basePath",
@@ -319,10 +280,6 @@ const close = () => {
 const finishClose = () => {
   const uri = url.removeLastDir(route.path) + "/";
   router.push({ path: uri });
-};
-
-const preview = () => {
-  isPreview.value = !isPreview.value;
 };
 </script>
 
