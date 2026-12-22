@@ -160,7 +160,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { useLayoutStore } from "@/stores/layout";
-import { filesize } from "@/utils";
+import { formatBytes } from "@/utils";
 import dayjs from "dayjs";
 
 const layoutStore = useLayoutStore();
@@ -195,7 +195,7 @@ const close = () => {
 };
 
 const humanSize = (size: number | undefined) => {
-  return size == undefined ? "Unknown size" : filesize(size);
+  return size == undefined ? "Unknown size" : formatBytes(size);
 };
 
 const humanTime = (modified: string | number | undefined) => {

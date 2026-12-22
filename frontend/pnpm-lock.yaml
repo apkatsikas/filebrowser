@@ -29,9 +29,6 @@ importers:
       epubjs:
         specifier: 0.3.93
         version: 0.3.93
-      filesize:
-        specifier: 11.0.36
-        version: 11.0.36
       jwt-decode:
         specifier: 4.0.0
         version: 4.0.0
@@ -816,10 +813,6 @@ packages:
     peerDependenciesMeta:
       picomatch:
         optional: true
-
-  filesize@11.0.36:
-    resolution: {integrity: sha512-Vz9v7EIcWoGpx2DSSeioLAuoh55BcjJ1LuP/LcfcskVyTUpMew3jRxtqWk55zdCoqvReh3hKWHH6FLjtlzoO0g==}
-    engines: {node: '>= 10.8.0'}
 
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
@@ -1875,8 +1868,6 @@ snapshots:
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
-
-  filesize@11.0.36: {}
 
   fsevents@2.3.3:
     optional: true

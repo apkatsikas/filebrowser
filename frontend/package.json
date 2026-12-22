@@ -21,7 +21,6 @@
     "csv-parse": "7.0.3",
     "dayjs": "1.11.23",
     "epubjs": "0.3.93",
-    "filesize": "11.0.36",
     "jwt-decode": "4.0.0",
     "material-icons": "1.13.14",
     "normalize.css": "8.0.1",
