@@ -302,7 +302,7 @@
 
 <script setup lang="ts">
 import { pub as api } from "@/api";
-import { filesize } from "@/utils";
+import { formatBytes } from "@/utils";
 import dayjs from "dayjs";
 import { createURL } from "@/api/utils";
 import HeaderBar from "@/components/header/HeaderBar.vue";
@@ -370,7 +370,7 @@ const humanSize = computed(() => {
   if (req.value) {
     return req.value.isDir
       ? req.value.items.length
-      : filesize(req.value.size ?? 0);
+      : formatBytes(req.value.size ?? 0);
   } else {
     return "";
   }

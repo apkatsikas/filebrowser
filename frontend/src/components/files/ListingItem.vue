@@ -50,7 +50,7 @@ import { useFileStore } from "@/stores/file";
 import { useLayoutStore } from "@/stores/layout";
 
 import { enableThumbs } from "@/utils/constants";
-import { filesize } from "@/utils";
+import { formatBytes } from "@/utils";
 import dayjs from "dayjs";
 import { files as api } from "@/api";
 import * as upload from "@/utils/upload";
@@ -120,7 +120,9 @@ const isThumbsEnabled = computed(() => {
 });
 
 const humanSize = () => {
-  return props.type == "invalid_link" ? "invalid link" : filesize(props.size);
+  return props.type == "invalid_link"
+    ? "invalid link"
+    : formatBytes(props.size);
 };
 
 const humanTime = () => {
