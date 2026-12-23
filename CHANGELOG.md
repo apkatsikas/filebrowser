@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.4](https://github.com/apkatsikas/filebrowser/compare/v1.0.3...v1.0.4) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/crypto to v0.62.0 ([#46](https://github.com/apkatsikas/filebrowser/issues/46)) ([0568b64](https://github.com/apkatsikas/filebrowser/commit/0568b644122461a07d548695ffabfdcab0a2b550))
+* remove markdown preview ([#38](https://github.com/apkatsikas/filebrowser/issues/38)) ([9c852b6](https://github.com/apkatsikas/filebrowser/commit/9c852b6e8abbcf901cc7f1e1cc8283a92b71ed1f))
+
 ## [1.0.3](https://github.com/apkatsikas/filebrowser/compare/v1.0.2...v1.0.3) (2026-12-20)
 
 
