@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.5](https://github.com/apkatsikas/filebrowser/compare/v1.0.4...v1.0.5) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** update dependency pinia to v4.1.1 ([#47](https://github.com/apkatsikas/filebrowser/issues/47)) ([bd449db](https://github.com/apkatsikas/filebrowser/commit/bd449dbbee4f5b5b72e8f41e5de3efc786136c1c))
+* **deps:** update dependency vue-router to v5.7.2 ([#48](https://github.com/apkatsikas/filebrowser/issues/48)) ([03afcd3](https://github.com/apkatsikas/filebrowser/commit/03afcd3807ad050dcf4e3a1bf1e12c013fe72897))
+
 ## [1.0.4](https://github.com/apkatsikas/filebrowser/compare/v1.0.3...v1.0.4) (2026-12-23)
 
 
