@@ -7,8 +7,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/filebrowser/filebrowser/v2/settings"
-	"github.com/filebrowser/filebrowser/v2/users"
+	"github.com/apkatsikas/filebrowser/settings"
+	"github.com/apkatsikas/filebrowser/users"
 )
 
 // MethodJSONAuth is used to identify json auth.

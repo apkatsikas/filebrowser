@@ -13,9 +13,9 @@ import (
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
 
-	"github.com/filebrowser/filebrowser/v2/auth"
-	fberrors "github.com/filebrowser/filebrowser/v2/errors"
-	"github.com/filebrowser/filebrowser/v2/users"
+	"github.com/apkatsikas/filebrowser/auth"
+	fberrors "github.com/apkatsikas/filebrowser/errors"
+	"github.com/apkatsikas/filebrowser/users"
 )
 
 var (

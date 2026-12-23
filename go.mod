@@ -1,4 +1,4 @@
-module github.com/filebrowser/filebrowser/v2
+module github.com/apkatsikas/filebrowser
 
 go 1.27.5
 

@@ -11,13 +11,13 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/apkatsikas/filebrowser/files"
+	"github.com/apkatsikas/filebrowser/settings"
+	"github.com/apkatsikas/filebrowser/share"
+	"github.com/apkatsikas/filebrowser/storage"
+	"github.com/apkatsikas/filebrowser/storage/bolt"
+	"github.com/apkatsikas/filebrowser/users"
 	"github.com/asdine/storm/v3"
-	"github.com/filebrowser/filebrowser/v2/files"
-	"github.com/filebrowser/filebrowser/v2/settings"
-	"github.com/filebrowser/filebrowser/v2/share"
-	"github.com/filebrowser/filebrowser/v2/storage"
-	"github.com/filebrowser/filebrowser/v2/storage/bolt"
-	"github.com/filebrowser/filebrowser/v2/users"
 	"github.com/spf13/afero"
 )
 

@@ -1,9 +1,9 @@
 package settings
 
 import (
-	fberrors "github.com/filebrowser/filebrowser/v2/errors"
-	"github.com/filebrowser/filebrowser/v2/rules"
-	"github.com/filebrowser/filebrowser/v2/users"
+	fberrors "github.com/apkatsikas/filebrowser/errors"
+	"github.com/apkatsikas/filebrowser/rules"
+	"github.com/apkatsikas/filebrowser/users"
 )
 
 // StorageBackend is a settings storage backend.

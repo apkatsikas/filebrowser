@@ -16,7 +16,7 @@ File Browser provides a file managing interface within a specified directory and
 - [Troubleshooting](troubleshooting.md)
 - [Command Line Usage](cli/filebrowser.md)
 
-Project-level documents live in the repository root: [README](../README.md), [Building File Browser](../CONTRIBUTING.md), [Security Policy](../SECURITY.md), [Code of Conduct](../CODE-OF-CONDUCT.md), [Changelog](../CHANGELOG.md) and [License](../LICENSE).
+Project-level documents live in the repository root: [README](../README.md), [Building File Browser](../CONTRIBUTING.md), [Changelog](../CHANGELOG.md) and [License](../LICENSE).
 
 ## Features
 
