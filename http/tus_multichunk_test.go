@@ -11,9 +11,9 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/filebrowser/filebrowser/v2/settings"
-	"github.com/filebrowser/filebrowser/v2/storage"
-	"github.com/filebrowser/filebrowser/v2/users"
+	"github.com/apkatsikas/filebrowser/settings"
+	"github.com/apkatsikas/filebrowser/storage"
+	"github.com/apkatsikas/filebrowser/users"
 )
 
 // newTusTestServer mounts the TUS handlers behind a real HTTP server, under the

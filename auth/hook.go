@@ -11,10 +11,10 @@ import (
 	"slices"
 	"strings"
 
-	fberrors "github.com/filebrowser/filebrowser/v2/errors"
-	"github.com/filebrowser/filebrowser/v2/files"
-	"github.com/filebrowser/filebrowser/v2/settings"
-	"github.com/filebrowser/filebrowser/v2/users"
+	fberrors "github.com/apkatsikas/filebrowser/errors"
+	"github.com/apkatsikas/filebrowser/files"
+	"github.com/apkatsikas/filebrowser/settings"
+	"github.com/apkatsikas/filebrowser/users"
 )
 
 // MethodHookAuth is used to identify hook auth.

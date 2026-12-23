@@ -8,11 +8,11 @@ import (
 
 	"github.com/tomasen/realip"
 
-	"github.com/filebrowser/filebrowser/v2/rules"
-	"github.com/filebrowser/filebrowser/v2/runner"
-	"github.com/filebrowser/filebrowser/v2/settings"
-	"github.com/filebrowser/filebrowser/v2/storage"
-	"github.com/filebrowser/filebrowser/v2/users"
+	"github.com/apkatsikas/filebrowser/rules"
+	"github.com/apkatsikas/filebrowser/runner"
+	"github.com/apkatsikas/filebrowser/settings"
+	"github.com/apkatsikas/filebrowser/storage"
+	"github.com/apkatsikas/filebrowser/users"
 )
 
 type handleFunc func(w http.ResponseWriter, r *http.Request, d *data) (int, error)

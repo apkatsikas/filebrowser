@@ -1,8 +1,8 @@
 package settings
 
 import (
-	"github.com/filebrowser/filebrowser/v2/files"
-	"github.com/filebrowser/filebrowser/v2/users"
+	"github.com/apkatsikas/filebrowser/files"
+	"github.com/apkatsikas/filebrowser/users"
 )
 
 // UserDefaults is a type that holds the default values

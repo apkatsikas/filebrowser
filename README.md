@@ -8,9 +8,8 @@ File Browser provides a file managing interface within a specified directory and
 
 ## Security
 
-Published advisories are listed under [security advisories](https://github.com/apkatsikas/filebrowser/security/advisories),
-and reporting instructions are in [SECURITY.md](SECURITY.md). Two known issue classes
-inherited from upstream remain open:
+Published advisories are listed under [security advisories](https://github.com/apkatsikas/filebrowser/security/advisories).
+Two known issue classes inherited from upstream remain open:
 
 - **Command execution, runner, and hooks.** This feature is plagued with vulnerabilities across many published advisories, and would need a full rewrite to be made safe. It is disabled by default; if you re-enable it with `--disable-exec=false`, treat the ability to run commands as equivalent to shell access on the host. Background: [filebrowser#5199](https://github.com/filebrowser/filebrowser/issues/5199).
 - **Session and JWT handling.** Sessions are self-contained JWTs rather than server-side identifiers, so they cannot be revoked, which means that logout, password changes, and renewal leave previously issued tokens valid until they expire, and the same refresh token can be redeemed repeatedly. Assume a leaked token is valid until expiry. Background: [filebrowser#5216](https://github.com/filebrowser/filebrowser/issues/5216).

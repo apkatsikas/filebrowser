@@ -11,9 +11,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/filebrowser/filebrowser/v2/files"
-	"github.com/filebrowser/filebrowser/v2/fileutils"
-	"github.com/filebrowser/filebrowser/v2/users"
+	"github.com/apkatsikas/filebrowser/files"
+	"github.com/apkatsikas/filebrowser/fileutils"
+	"github.com/apkatsikas/filebrowser/users"
 	"github.com/mholt/archives"
 )
 

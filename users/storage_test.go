@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	fberrors "github.com/filebrowser/filebrowser/v2/errors"
+	fberrors "github.com/apkatsikas/filebrowser/errors"
 )
 
 // Interface is implemented by storage

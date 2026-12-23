@@ -1,13 +1,12 @@
 # CLAUDE.md
 
-Guidance for Claude when working in this repository (File Browser, `filebrowser/filebrowser`).
+Guidance for Claude when working in this repository (File Browser, `apkatsikas/filebrowser`).
 
 ## Repo orientation
 
-- Go backend (`github.com/filebrowser/filebrowser/v2`, ecosystem `go`) + Vue frontend under `frontend/`.
-- The project is in **maintenance-only mode** (see `SECURITY.md`). Prefer small, surgical, well-tested changes.
+- Go backend (`github.com/apkatsikas/filebrowser`, ecosystem `go`) + Vue frontend under `frontend/`.
 - Default branch is `main`: branch from and open PRs against it. `master` is stale; don't use it.
-- Version scheme: `v2.63.x`. Conventional-commit messages (`fix(scope): …`, `feat: …`, `chore: …`).
+- Version scheme: `v1.x`. Conventional-commit messages (`fix(scope): …`, `feat: …`, `chore: …`).
 - Verify with `go build ./...`, `go vet ./...`, `go test ./...`. Reuse existing test harnesses (e.g. `signToken`, `scopedUserStorage`, `handle`, `customFSUser`, `mockUserStore`).
 
 ---
@@ -22,11 +21,11 @@ All advisory state lives on GitHub and is driven with the `gh` CLI. States are
 
 ```bash
 # List by state (also: published, draft, closed)
-gh api '/repos/filebrowser/filebrowser/security-advisories?state=triage&per_page=100' \
+gh api '/repos/apkatsikas/filebrowser/security-advisories?state=triage&per_page=100' \
   --jq '.[] | {ghsa_id, severity, summary, state}'
 
 # Full report for one advisory (read .summary and .description)
-gh api /repos/filebrowser/filebrowser/security-advisories/GHSA-xxxx-xxxx-xxxx \
+gh api /repos/apkatsikas/filebrowser/security-advisories/GHSA-xxxx-xxxx-xxxx \
   --jq '.summary, "---", .description'
 ```
 
@@ -53,7 +52,7 @@ Common traps — check each before accepting a report:
   (`git log -S'Field' -- path`, `git show <commit>`, `git tag --contains <commit>`).
 - **Overlapping reports.** Two triage advisories may share one root cause — consolidate and fix once.
 - **Known, intentionally-unaddressed classes.** Some areas are known and tracked but not fixed (see
-  `SECURITY.md`'s Known Issues); matching reports are duplicates.
+  the Security section of `README.md`); matching reports are duplicates.
 
 Record, per advisory: verdict, the `file:line` evidence, exploitability preconditions
 (default config? platform-specific? auth required?), and the disposition.
@@ -83,7 +82,7 @@ field). Encode the real preconditions in the vector so the band is defensible:
   its parent). Bands: `0.1–3.9` low, `4.0–6.9` medium, `7.0–8.9` high, `9.0–10.0` critical.
 
 ```bash
-gh api -X PATCH /repos/filebrowser/filebrowser/security-advisories/GHSA-xxxx-xxxx-xxxx \
+gh api -X PATCH /repos/apkatsikas/filebrowser/security-advisories/GHSA-xxxx-xxxx-xxxx \
   -f cvss_vector_string='CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H' \
   --jq '{ghsa_id, severity, score: .cvss.score, vector: .cvss.vector_string}'
 ```
@@ -128,17 +127,17 @@ jq -Rs '{description: .}' desc.md \
 
 ## 8. Set affected & patched versions
 
-The package is always `{ecosystem: "go", name: "github.com/filebrowser/filebrowser/v2"}`.
+The package is always `{ecosystem: "go", name: "github.com/apkatsikas/filebrowser"}`.
 
 - `vulnerable_version_range` — `<= <latest released version>` (the newest tag; find it with
-  `git tag --list 'v2.*' --sort=-version:refname | head -1`).
+  `git tag --list 'v1.*' --sort=-version:refname | head -1`).
 - `patched_versions` — the **next** release that will actually ship the fix. It doesn't exist just
   because the branch does; it still has to be cut. **When unsure which version that will be, ask.**
 
 Replace the placeholder versions below before sending:
 
 ```bash
-printf '%s' '{"vulnerabilities":[{"package":{"ecosystem":"go","name":"github.com/filebrowser/filebrowser/v2"},"vulnerable_version_range":"<= <latest>","patched_versions":"<next>","vulnerable_functions":[]}]}' \
+printf '%s' '{"vulnerabilities":[{"package":{"ecosystem":"go","name":"github.com/apkatsikas/filebrowser"},"vulnerable_version_range":"<= <latest>","patched_versions":"<next>","vulnerable_functions":[]}]}' \
   | gh api -X PATCH .../security-advisories/GHSA-xxxx-xxxx-xxxx --input -
 ```
 

@@ -22,8 +22,8 @@ import (
 	"strings"
 	"time"
 
-	fberrors "github.com/filebrowser/filebrowser/v2/errors"
-	"github.com/filebrowser/filebrowser/v2/rules"
+	fberrors "github.com/apkatsikas/filebrowser/errors"
+	"github.com/apkatsikas/filebrowser/rules"
 	"github.com/spf13/afero"
 )
 
