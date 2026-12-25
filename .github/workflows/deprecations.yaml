@@ -1,0 +1,43 @@
+name: Deprecated Packages
+
+on:
+  pull_request:
+    paths:
+      - "**/pnpm-lock.yaml"
+      - ".github/workflows/deprecations.yaml"
+      - ".github/scripts/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: deprecations-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  report:
+    name: Report Deprecated Packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR merge commit and its first parent, the base branch.
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+        with:
+          package_json_file: "package.json"
+      - name: Find deprecated packages
+        run: |
+          .github/scripts/deprecations-report.sh "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment on PR
+        # PRs from other repositories get a read-only token; they still get the job summary.
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: .github/scripts/sticky-comment.sh "$RUNNER_TEMP/report.md"
