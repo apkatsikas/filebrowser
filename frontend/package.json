@@ -8,8 +8,8 @@
     "build": "pnpm run typecheck && vite build",
     "clean": "find ./dist -maxdepth 1 -mindepth 1 ! -name '.gitkeep' -exec rm -r {} +",
     "typecheck": "tsc -p ./tsconfig.app.json --noEmit",
-    "lint": "oxlint --type-aware -D typescript/no-deprecated src/",
-    "lint:fix": "oxlint --type-aware -D typescript/no-deprecated --fix src/",
+    "lint": "oxlint src/",
+    "lint:fix": "oxlint --fix src/",
     "format": "prettier --write .",
     "test": "vitest run"
   },
