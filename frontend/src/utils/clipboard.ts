@@ -26,7 +26,9 @@ export function copy(data: ClipboardArgs, opts?: ClipboardOpts) {
         writeToClipboard(data).then(resolve).catch(reject);
       }
     } else if (
+      // oxlint-disable-next-line typescript/no-deprecated -- fallback when the Clipboard API is unavailable
       document.queryCommandSupported &&
+      // oxlint-disable-next-line typescript/no-deprecated -- fallback when the Clipboard API is unavailable
       document.queryCommandSupported("copy") &&
       data.text // old method only supports text
     ) {
@@ -36,6 +38,7 @@ export function copy(data: ClipboardArgs, opts?: ClipboardOpts) {
         body.appendChild(textarea);
         textarea.focus();
         textarea.select();
+        // oxlint-disable-next-line typescript/no-deprecated -- fallback when the Clipboard API is unavailable
         document.execCommand("copy");
         resolve();
       } catch (e) {
