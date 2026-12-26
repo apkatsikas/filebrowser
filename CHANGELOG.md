@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.1.0](https://github.com/apkatsikas/filebrowser/compare/v1.0.6...v1.1.0) (2026-12-26)
+
+
+### Features
+
+* remove EPUB preview ([#64](https://github.com/apkatsikas/filebrowser/issues/64)) ([0e90c28](https://github.com/apkatsikas/filebrowser/commit/0e90c285200ba174fdac8c3d9a740bbaf684cfc9))
+
+
+### Bug Fixes
+
+* **deps:** update dependency vue to v3.5.48 ([#58](https://github.com/apkatsikas/filebrowser/issues/58)) ([0dc992d](https://github.com/apkatsikas/filebrowser/commit/0dc992d1380a0825100d54362e3e24821cff3f24))
+* **deps:** update dependency vue-router to v5.7.5 ([#54](https://github.com/apkatsikas/filebrowser/issues/54)) ([cd8ad79](https://github.com/apkatsikas/filebrowser/commit/cd8ad7935e1954a1a47f6c06c35041a82b47dc1e))
+* **deps:** update dependency vue-router to v5.7.6 ([#62](https://github.com/apkatsikas/filebrowser/issues/62)) ([178e7d1](https://github.com/apkatsikas/filebrowser/commit/178e7d1f67abfd035fe1d19a82f9d123b4db5054))
+
 ## [1.0.6](https://github.com/apkatsikas/filebrowser/compare/v1.0.5...v1.0.6) (2026-12-24)
 
 
