@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.1.1](https://github.com/apkatsikas/filebrowser/compare/v1.1.0...v1.1.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependency vue-router to v5.7.7 ([#71](https://github.com/apkatsikas/filebrowser/issues/71)) ([457c707](https://github.com/apkatsikas/filebrowser/commit/457c7070fbb638eebcb16021ec1fa58d2296beab))
+
 ## [1.1.0](https://github.com/apkatsikas/filebrowser/compare/v1.0.6...v1.1.0) (2026-12-26)
 
 
